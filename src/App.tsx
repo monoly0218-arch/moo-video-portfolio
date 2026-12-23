@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowDownRight } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProjectRowsSection } from './components/ProjectRowsSection';
@@ -47,7 +46,10 @@ export function App() {
   }, [activeWork]);
 
   return (
-    <div className="min-h-screen bg-[#070809] text-white">
+    <div className="relative min-h-screen bg-[#070809] text-white">
+      {/* Subtle 35mm fine film grain texture across viewport */}
+      <div className="film-grain-overlay" aria-hidden="true" />
+
       <Navbar />
 
       <main>
@@ -55,54 +57,11 @@ export function App() {
         <ProjectRowsSection onSelectWork={setActiveWork} />
       </main>
 
-      {/* Closing Full-Width Editorial Contact Section (matching BV1cME46tEwD t=15s) */}
-      <footer
-        id="contact"
-        className="ambient-glow relative border-t border-white/[0.08] bg-[#070809] py-24 sm:py-32"
-      >
-        <div className="mx-auto grid max-w-[1360px] items-end gap-12 px-5 sm:px-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="font-display text-[12px] tracking-[0.18em] uppercase text-white/45">
-              CONTACT
-            </p>
-            <h2 className="font-display mt-4 text-[42px] font-medium leading-[1.02] tracking-[-0.03em] uppercase text-white sm:text-[64px]">
-              LET&apos;S BUILD
-              <br />
-              BETTER VISUAL
-              <br />
-              <span className="inline-flex items-center gap-3">
-                STORIES
-                <ArrowDownRight className="h-10 w-10 text-[#d4ff33] sm:h-12 sm:w-12" />
-              </span>
-            </h2>
-            <div className="mt-8">
-              <span className="font-display inline-flex items-center rounded-full bg-[#d4ff33] px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#070809]">
-                MOO · 2026
-              </span>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="rounded-[24px] border border-white/10 bg-[#111315]/85 p-7 backdrop-blur-xl sm:p-8">
-              <div className="font-display text-[11px] tracking-[0.18em] uppercase text-[#d4ff33]">
-                DIRECT CONTACT
-              </div>
-              <dl className="mt-6 space-y-4 text-[14px]">
-                <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
-                  <dt className="text-white/45">Role</dt>
-                  <dd className="text-white">Commercial Film &amp; AIGC Director</dd>
-                </div>
-                <div className="flex items-center justify-between border-b border-white/[0.07] pb-3.5">
-                  <dt className="text-white/45">Email</dt>
-                  <dd className="text-white">1346079193@qq.com</dd>
-                </div>
-                <div className="flex items-center justify-between">
-                  <dt className="text-white/45">Base</dt>
-                  <dd className="text-white">China · Remote Worldwide</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
+      {/* Pure works-only film-credit closing bar (no bio/contact clutter) */}
+      <footer className="border-t border-white/[0.08] bg-[#070809] py-12">
+        <div className="font-mono-tech mx-auto flex max-w-[1360px] items-center justify-between px-5 text-[11px] tracking-[0.16em] uppercase text-white/35 sm:px-10">
+          <span>MOO · SELECTED WORKS</span>
+          <span>END OF REEL · 2026</span>
         </div>
       </footer>
 

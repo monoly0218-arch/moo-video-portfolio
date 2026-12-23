@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
-  DJXG_SERIES,
+  DJXG_MAIN,
   FOSHAN_MAIN,
   NANJING_SERIES,
   RIO_MAIN,
@@ -25,7 +25,6 @@ interface SingleFilmRowProps {
   onSelectWork: (work: VideoWork) => void;
 }
 
-// Single-film showcase matching BV1cME46tEwD t=210s (1 real film = 1 clean monumental card + crisp editorial column)
 const SingleFilmRow: React.FC<SingleFilmRowProps> = ({
   work,
   reverse = false,
@@ -34,7 +33,7 @@ const SingleFilmRow: React.FC<SingleFilmRowProps> = ({
   const isLandscape = work.aspect === 'landscape';
 
   return (
-    <div className="grid items-center gap-8 border-t border-white/[0.08] py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
+    <div className="grid items-center gap-8 border-t border-white/[0.08] py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
       <div
         className={`${
           isLandscape ? 'lg:col-span-8' : 'lg:col-span-5'
@@ -60,23 +59,24 @@ const SingleFilmRow: React.FC<SingleFilmRowProps> = ({
           isLandscape ? 'lg:col-span-4' : 'lg:col-span-7'
         } ${reverse ? 'lg:order-1' : ''}`}
       >
-        <div className="font-display text-[40px] font-medium leading-none tracking-[-0.04em] text-[#d4ff33] sm:text-[52px]">
-          {work.indexNo}
+        <div className="font-mono-tech flex items-center gap-3 text-[12px] tracking-[0.18em] uppercase">
+          <span className="text-[#d4ff33]">[ {work.indexNo} / 06 ]</span>
+          <span className="text-white/35">{work.year}</span>
         </div>
 
         <p className="font-display mt-4 text-[12px] font-normal tracking-[0.18em] uppercase text-white/45">
-          {work.enTitle} · {work.year}
+          {work.enTitle}
         </p>
 
         <h3 className="mt-2 text-[28px] font-normal leading-[1.2] tracking-[-0.02em] text-white sm:text-[38px]">
           {work.title}
         </h3>
 
-        <p className="mt-2 text-[15px] font-normal text-white/55">
+        <p className="mt-2 text-[14px] font-normal text-white/50">
           {work.subtitle}
         </p>
 
-        <p className="mt-5 max-w-[460px] text-[14px] font-normal leading-[1.7] text-white/65">
+        <p className="mt-5 max-w-[440px] text-[14px] font-normal leading-[1.75] text-white/65">
           {work.description}
         </p>
 
@@ -84,7 +84,7 @@ const SingleFilmRow: React.FC<SingleFilmRowProps> = ({
           {work.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[11px] font-normal text-white/75"
+              className="font-mono-tech rounded border border-white/10 bg-white/[0.02] px-2.5 py-1 text-[10px] tracking-wider uppercase text-white/65"
             >
               {tag}
             </span>
@@ -94,10 +94,10 @@ const SingleFilmRow: React.FC<SingleFilmRowProps> = ({
         <button
           type="button"
           onClick={() => onSelectWork(work)}
-          className="font-display mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[12px] font-normal tracking-[0.1em] uppercase text-white transition-all hover:border-[#d4ff33] hover:bg-[#d4ff33] hover:text-[#070809]"
+          className="font-mono-tech mt-8 inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-[11px] tracking-[0.14em] uppercase text-white transition-all hover:border-[#d4ff33] hover:bg-[#d4ff33] hover:text-[#070809]"
         >
-          Play Film · {work.duration}
-          <ArrowUpRight className="h-4 w-4" />
+          PLAY FILM · {work.duration}
+          <ArrowUpRight className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>
@@ -113,7 +113,6 @@ interface FourCardSeriesRowProps {
   onSelectWork: (work: VideoWork) => void;
 }
 
-// Multi-film series row (only used when project truly has 4 films: Nanjing & Shanghai) with Scroll3DGrid depth
 const FourCardSeriesRow: React.FC<FourCardSeriesRowProps> = ({
   id,
   indexNo,
@@ -170,16 +169,16 @@ const FourCardSeriesRow: React.FC<FourCardSeriesRowProps> = ({
     >
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <div className="font-display flex items-center gap-3 text-[12px] font-normal tracking-[0.18em] uppercase text-white/45">
-            <span className="text-[#d4ff33]">{indexNo}</span>
+          <div className="font-mono-tech flex items-center gap-3 text-[11px] tracking-[0.18em] uppercase text-white/45">
+            <span className="text-[#d4ff33]">[ {indexNo} / 06 ]</span>
             <span>{enTitle}</span>
           </div>
           <h3 className="mt-2 text-[26px] font-normal tracking-[-0.02em] text-white sm:text-[34px]">
             {zhTitle}
           </h3>
         </div>
-        <span className="font-display text-[12px] tracking-[0.12em] uppercase text-white/45">
-          4 FILMS · 1 MAIN + 3 COUNTDOWNS
+        <span className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-white/35">
+          4 FILMS · MAIN + COUNTDOWNS
         </span>
       </div>
 
@@ -215,45 +214,39 @@ const FourCardSeriesRow: React.FC<FourCardSeriesRowProps> = ({
 export const ProjectRowsSection: React.FC<ProjectRowsSectionProps> = ({
   onSelectWork,
 }) => {
-  const djxgScrollRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollDjxg = (dir: -1 | 1) => {
-    if (!djxgScrollRef.current) return;
-    djxgScrollRef.current.scrollBy({ left: dir * 420, behavior: 'smooth' });
-  };
-
   return (
-    <div className="relative bg-[#070809]">
-      {/* SECTION 1: SELECTED WORK — Single-film projects (1 film = 1 clean showcase, zero fake duplicates!) */}
+    <div className="pixel-film-grid relative bg-[#070809]">
+      {/* SECTION 1: SELECTED WORK — 4 single-film projects (1 film = 1 clean showcase) */}
       <section id="selected" className="mx-auto max-w-[1360px] px-5 pt-20 sm:px-10 sm:pt-28">
         <div className="mb-8 flex items-end justify-between">
           <h2 className="font-display text-[36px] font-medium tracking-[-0.03em] uppercase text-white sm:text-[52px]">
             SELECTED WORK
           </h2>
-          <span className="font-display hidden text-[12px] tracking-[0.16em] uppercase text-white/40 sm:inline">
-            01 — 03 · FEATURED FILMS
+          <span className="font-mono-tech hidden text-[11px] tracking-[0.16em] uppercase text-white/35 sm:inline">
+            REEL 01 — 04
           </span>
         </div>
 
         <SingleFilmRow work={FOSHAN_MAIN} onSelectWork={onSelectWork} />
         <SingleFilmRow work={SLS_MAIN} reverse onSelectWork={onSelectWork} />
         <SingleFilmRow work={RIO_MAIN} onSelectWork={onSelectWork} />
+        <SingleFilmRow work={DJXG_MAIN} reverse onSelectWork={onSelectWork} />
       </section>
 
-      {/* SECTION 2: CAMPAIGN SERIES — Real multi-film rows */}
-      <section id="series" className="mx-auto max-w-[1360px] px-5 pt-16 sm:px-10 sm:pt-24">
+      {/* SECTION 2: SERIES — Multi-film campaigns (Nanjing & Shanghai) */}
+      <section id="series" className="mx-auto max-w-[1360px] px-5 pt-16 pb-10 sm:px-10 sm:pt-24">
         <div className="mb-4 flex items-end justify-between">
           <h2 className="font-display text-[36px] font-medium tracking-[-0.03em] uppercase text-white sm:text-[52px]">
             SERIES
           </h2>
-          <span className="font-display hidden text-[12px] tracking-[0.16em] uppercase text-white/40 sm:inline">
-            04 — 06 · MULTI-FILM CAMPAIGNS
+          <span className="font-mono-tech hidden text-[11px] tracking-[0.16em] uppercase text-white/35 sm:inline">
+            REEL 05 — 06
           </span>
         </div>
 
         <FourCardSeriesRow
           id="nanjing"
-          indexNo="04"
+          indexNo="05"
           enTitle="NANJING FERMENTATION FESTIVAL"
           zhTitle="江苏首届真香发酵节 · 南京"
           works={NANJING_SERIES}
@@ -262,69 +255,12 @@ export const ProjectRowsSection: React.FC<ProjectRowsSectionProps> = ({
 
         <FourCardSeriesRow
           id="shanghai"
-          indexNo="05"
+          indexNo="06"
           enTitle="SHANGHAI FERMENTATION FESTIVAL"
           zhTitle="久等了，发酵节 · 上海"
           works={SHANGHAI_SERIES}
           onSelectWork={onSelectWork}
         />
-
-        {/* 06: 大惊小怪 (7 real 16:9 clips in one clean horizontal row) */}
-        <div id="djxg" className="border-t border-white/[0.08] py-14 lg:py-20">
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="font-display flex items-center gap-3 text-[12px] font-normal tracking-[0.18em] uppercase text-white/45">
-                <span className="text-[#d4ff33]">06</span>
-                <span>MINIATURE FANTASY REEL</span>
-              </div>
-              <h3 className="mt-2 text-[26px] font-normal tracking-[-0.02em] text-white sm:text-[34px]">
-                大惊小怪
-              </h3>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => scrollDjxg(-1)}
-                aria-label="Prev"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#d4ff33] hover:text-[#d4ff33]"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollDjxg(1)}
-                aria-label="Next"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white transition-colors hover:border-[#d4ff33] hover:text-[#d4ff33]"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <div
-            ref={djxgScrollRef}
-            data-lenis-prevent
-            className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {DJXG_SERIES.map((clip) => (
-              <button
-                key={clip.id}
-                type="button"
-                onClick={() => onSelectWork(clip)}
-                className="cinema-card group w-[300px] shrink-0 snap-start cursor-pointer text-left focus:outline-none sm:w-[360px]"
-              >
-                <VideoCardMedia
-                  poster={clip.poster}
-                  preview={clip.preview}
-                  alt={clip.title}
-                  aspectClass="aspect-[16/9]"
-                  duration={clip.duration}
-                />
-              </button>
-            ))}
-          </div>
-        </div>
       </section>
     </div>
   );

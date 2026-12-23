@@ -39,14 +39,14 @@ export const VideoCardMedia: React.FC<VideoCardMediaProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-[#14171a] ${aspectClass} ${className}`}
+      className={`relative w-full overflow-hidden bg-[#111316] ${aspectClass} ${className}`}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
     >
       <img
         src={poster}
         alt={alt}
-        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
 
@@ -67,7 +67,7 @@ export const VideoCardMedia: React.FC<VideoCardMediaProps> = ({
 
       {duration && (
         <div className="pointer-events-none absolute top-3 right-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-          <span className="dark-glass rounded-full border border-white/15 px-2.5 py-1 text-[11px] font-normal tabular-nums text-white">
+          <span className="dark-glass font-mono-tech rounded-full border border-white/15 px-2.5 py-1 text-[10px] tracking-wider text-white">
             {duration}
           </span>
         </div>
