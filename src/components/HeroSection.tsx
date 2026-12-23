@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ArrowDown, Play } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { HERO_WORK, VideoWork } from '../data/works';
 
 interface HeroSectionProps {
@@ -13,9 +13,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectWork }) => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.hero-reveal', {
-        y: 22,
+        y: 18,
         opacity: 0,
-        duration: 0.85,
+        duration: 0.8,
         stagger: 0.08,
         ease: 'power3.out',
       });
@@ -27,37 +27,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectWork }) => {
     <section
       id="hero"
       ref={sectionRef}
-      className="relative bg-white pt-32 pb-16 sm:pt-40 sm:pb-24"
+      className="relative bg-white pt-28 pb-16 sm:pt-36 sm:pb-22"
     >
-      <div className="mx-auto max-w-[960px] px-5 text-center sm:px-8">
-        <p className="hero-reveal mb-4 text-[12px] font-semibold tracking-[0.16em] uppercase text-[#86868b]">
-          Moo · Video Portfolio
-        </p>
-
-        <h1 className="hero-reveal text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] text-[#1d1d1f] sm:text-[54px] lg:text-[66px]">
-          商业影像与 AIGC 作品集
+      <div className="mx-auto max-w-[920px] px-5 text-center sm:px-8">
+        <h1 className="hero-reveal text-[44px] font-normal leading-[1.08] tracking-[-0.03em] text-[#1d1d1f] sm:text-[64px] lg:text-[72px]">
+          Moo
         </h1>
 
-        <p className="hero-reveal mx-auto mt-5 max-w-[580px] text-[18px] leading-[1.55] text-[#6e6e73] sm:text-[21px]">
-          一项目一排 · 三城发酵节、上粮山上海首店、RIO 小暖酒与《大惊小怪》。
+        <p className="hero-reveal mt-3 text-[21px] font-normal leading-[1.35] tracking-[-0.015em] text-[#6e6e73] sm:text-[26px]">
+          视频作品集。
         </p>
 
-        <div className="hero-reveal mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <div className="hero-reveal mt-5 flex items-center justify-center gap-6">
           <button
             type="button"
             onClick={() => onSelectWork(HERO_WORK)}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1d1d1f] px-6 py-3 text-[15px] font-medium text-white shadow-sm transition-all hover:bg-[#333336] active:scale-[0.98]"
+            className="inline-flex cursor-pointer items-center gap-0.5 text-[17px] font-normal text-[#0066cc] transition-opacity hover:underline"
           >
-            <Play className="h-4 w-4 fill-current" />
-            播放主片 · 佛山发酵节
+            观看主片
+            <ChevronRight className="h-4 w-4 stroke-[1.75]" />
           </button>
-          <a
-            href="#foshan"
-            className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.12] bg-white px-6 py-3 text-[15px] font-medium text-[#1d1d1f] transition-all hover:bg-[#f5f5f7]"
-          >
-            向下浏览
-            <ArrowDown className="h-4 w-4 text-[#6e6e73]" />
-          </a>
         </div>
       </div>
     </section>

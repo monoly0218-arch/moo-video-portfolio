@@ -67,11 +67,8 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
         {/* Top bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-7">
           <div className="min-w-0">
-            <div className="truncate text-[16px] font-semibold tracking-[-0.01em] text-white">
+            <div className="truncate text-[15px] font-normal tracking-[-0.01em] text-white">
               {work.title}
-            </div>
-            <div className="truncate text-[12px] text-white/60">
-              {work.cityOrBrand} · {work.subtitle}
             </div>
           </div>
 
@@ -152,20 +149,9 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
         </div>
 
         {/* Minimal caption footer */}
-        <div className="flex flex-col justify-between gap-3 border-t border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:px-7">
-          <p className="max-w-[660px] text-[13px] leading-[1.6] text-white/75">
-            {work.description}
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {work.tags.map((t) => (
-              <span
-                key={t}
-                className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/85"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
+        <div className="flex items-center justify-between border-t border-white/10 px-5 py-3.5 text-[12px] font-normal text-white/60 sm:px-7">
+          <span>{work.cityOrBrand}</span>
+          <span className="tabular-nums">{work.duration}</span>
         </div>
       </div>
     </div>

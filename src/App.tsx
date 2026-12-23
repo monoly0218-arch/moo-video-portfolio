@@ -47,26 +47,17 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#1d1d1f]">
-      <Navbar onSelectWork={setActiveWork} />
+      <Navbar />
 
       <main>
         <HeroSection onSelectWork={setActiveWork} />
         <ProjectRowsSection onSelectWork={setActiveWork} />
       </main>
 
-      <footer className="border-t border-black/[0.06] bg-white py-14">
-        <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-4 px-5 sm:flex-row sm:items-center sm:px-8">
-          <div>
-            <div className="text-[18px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
-              Moo<span className="text-[#86868b]">.</span>
-            </div>
-            <p className="mt-1 text-[13px] text-[#6e6e73]">
-              商业影像 · AIGC 导演 · 声音与全流程视觉制作
-            </p>
-          </div>
-          <div className="text-[12px] text-[#86868b]">
-            © 2026 Moo Portfolio
-          </div>
+      <footer className="border-t border-black/[0.06] bg-white py-10">
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between px-5 text-[12px] font-normal text-[#86868b] sm:px-8">
+          <span>Moo</span>
+          <span>2026</span>
         </div>
       </footer>
 
