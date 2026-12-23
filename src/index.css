@@ -5,7 +5,7 @@
   --surface: #0f1113;
   --ink: #f5f5f7;
   --muted: #8b9098;
-  --line: rgba(255, 255, 255, 0.09);
+  --line: rgba(255, 255, 255, 0.085);
   --accent: #d4ff33;
 }
 
@@ -40,59 +40,89 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-/* Subtle micro-pixel matrix + warm/emerald analog cinema atmosphere */
+/* Subtle micro-pixel matrix + analog cinema glow */
 .pixel-film-grid {
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 0);
-  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 26px 26px;
 }
 
 .ambient-glow {
   background:
-    radial-gradient(58% 42% at 72% 16%, rgba(164, 219, 44, 0.13), transparent 70%),
-    radial-gradient(42% 38% at 18% 82%, rgba(74, 148, 86, 0.09), transparent 72%);
+    radial-gradient(56% 40% at 74% 16%, rgba(164, 219, 44, 0.13), transparent 70%),
+    radial-gradient(40% 36% at 18% 82%, rgba(74, 148, 86, 0.08), transparent 72%);
 }
 
-/* 35mm fine analog film grain overlay */
+/* 35mm fine analog film grain overlay (GPU composited, zero layout cost) */
 .film-grain-overlay {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.055;
+  opacity: 0.048;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px;
 }
 
-/* Scroll3DGrid perspective stage */
-.scroll3d-stage {
-  position: relative;
-  width: 100%;
-  overflow: clip;
-  perspective: 1700px;
-}
-
+/* Architectural pixel-cinema media frame */
 .cinema-card {
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
-  background: #0f1113;
+  border-radius: 18px;
+  background: #0d0f12;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56);
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 0.35s ease,
-    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 24px 70px rgba(0, 0, 0, 0.58);
+  will-change: transform;
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cinema-card:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: rgba(212, 255, 51, 0.42);
-  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72);
+  border-color: rgba(212, 255, 51, 0.48);
+  box-shadow:
+    0 1px 0 rgba(212, 255, 51, 0.22) inset,
+    0 34px 92px rgba(0, 0, 0, 0.78);
+}
+
+/* Viewfinder corner hairlines on editorial frames */
+.viewfinder-frame {
+  position: relative;
+}
+
+.viewfinder-frame::before,
+.viewfinder-frame::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  border-color: rgba(255, 255, 255, 0.22);
+  transition: border-color 0.35s ease;
+}
+
+.viewfinder-frame::before {
+  top: -8px;
+  left: -8px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.viewfinder-frame::after {
+  right: -8px;
+  bottom: -8px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.viewfinder-frame:hover::before,
+.viewfinder-frame:hover::after {
+  border-color: rgba(212, 255, 51, 0.7);
 }
 
 .dark-glass {
-  background: rgba(9, 10, 12, 0.74);
+  background: rgba(8, 9, 11, 0.74);
   backdrop-filter: saturate(160%) blur(18px);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
 }

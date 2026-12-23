@@ -140,6 +140,7 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
               key={work.video}
               src={work.video}
               poster={work.poster}
+              preload="auto"
               controls
               autoPlay
               playsInline
