@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, ExternalLink, Loader2, X } from 'lucide-react';
 import { ALL_PLAYABLE_WORKS, VideoWork } from '../data/works';
 
 interface CinemaModalProps {
@@ -13,11 +13,9 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
   onClose,
   onSelectWork,
 }) => {
-  const [showAltImage, setShowAltImage] = useState(false);
-
-  useEffect(() => {
-    setShowAltImage(false);
-  }, [work?.id]);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   const currentIndex = work
     ? ALL_PLAYABLE_WORKS.findIndex((w) => w.id === work.id)
@@ -38,6 +36,23 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
 
   useEffect(() => {
     if (!work) return;
+    setLoading(true);
+    setLoadError(false);
+
+    const v = videoRef.current;
+    if (v && work.video) {
+      v.load();
+      const playPromise = v.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // If browser blocks unmuted autoplay, leave controls ready cleanly
+        });
+      }
+    }
+  }, [work?.id, work?.video]);
+
+  useEffect(() => {
+    if (!work) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') goPrev();
@@ -53,15 +68,13 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
 
   if (!work) return null;
 
-  const isImage = work.mediaType === 'image' || !work.video;
-
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/84 p-4 backdrop-blur-xl sm:p-8"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/86 p-4 backdrop-blur-xl sm:p-8"
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-[92vh] w-full max-w-[1080px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#141416] text-white shadow-2xl"
+        className="relative flex max-h-[92vh] w-full max-w-[1080px] flex-col overflow-hidden rounded-[24px] border border-white/12 bg-[#101215] text-white shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
@@ -73,33 +86,17 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            {isImage && work.altPoster && (
-              <div className="mr-2 inline-flex rounded-full bg-white/10 p-0.5 text-[12px]">
-                <button
-                  type="button"
-                  onClick={() => setShowAltImage(false)}
-                  className={`cursor-pointer rounded-full px-3 py-1 font-medium transition-colors ${
-                    !showAltImage
-                      ? 'bg-white text-[#1d1d1f]'
-                      : 'text-white/75 hover:text-white'
-                  }`}
-                >
-                  贴瓶 KV
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowAltImage(true)}
-                  className={`cursor-pointer rounded-full px-3 py-1 font-medium transition-colors ${
-                    showAltImage
-                      ? 'bg-white text-[#1d1d1f]'
-                      : 'text-white/75 hover:text-white'
-                  }`}
-                >
-                  纯底图
-                </button>
-              </div>
+            {work.video && (
+              <a
+                href={work.video}
+                target="_blank"
+                rel="noreferrer"
+                title="新标签页直接打开视频"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+              >
+                <ExternalLink className="h-4 w-4" />
+              </a>
             )}
-
             <button
               type="button"
               onClick={goPrev}
@@ -127,32 +124,58 @@ export const CinemaModal: React.FC<CinemaModalProps> = ({
           </div>
         </div>
 
-        {/* Media stage */}
-        <div className="flex flex-1 items-center justify-center bg-black px-3 py-4 sm:px-6">
-          {isImage ? (
-            <img
-              src={showAltImage && work.altPoster ? work.altPoster : work.poster}
-              alt={work.title}
-              className="max-h-[68vh] w-auto max-w-full rounded-[14px] object-contain shadow-lg"
-            />
+        {/* Media stage with explicit buffering/error feedback */}
+        <div className="relative flex flex-1 items-center justify-center bg-black px-3 py-4 sm:px-6">
+          {loading && !loadError && (
+            <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-black/40">
+              <Loader2 className="h-7 w-7 animate-spin text-[#d4ff33]" />
+              <span className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-white/70">
+                LOADING VIDEO...
+              </span>
+            </div>
+          )}
+
+          {loadError ? (
+            <div className="flex flex-col items-center gap-4 py-16 text-center">
+              <p className="text-[14px] text-white/75">视频加载受阻，请点击直接打开原片：</p>
+              {work.video && (
+                <a
+                  href={work.video}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-mono-tech rounded-full bg-[#d4ff33] px-5 py-2 text-[12px] text-[#070809]"
+                >
+                  直接打开视频
+                </a>
+              )}
+            </div>
           ) : (
             <video
+              ref={videoRef}
               key={work.video}
-              src={work.video}
               poster={work.poster}
               preload="auto"
               controls
               autoPlay
               playsInline
+              onLoadedData={() => setLoading(false)}
+              onCanPlay={() => setLoading(false)}
+              onPlaying={() => setLoading(false)}
+              onError={() => {
+                setLoading(false);
+                setLoadError(true);
+              }}
               className="max-h-[68vh] w-auto max-w-full rounded-[14px] object-contain shadow-lg"
-            />
+            >
+              <source src={work.video} type="video/mp4" />
+            </video>
           )}
         </div>
 
         {/* Minimal caption footer */}
         <div className="flex items-center justify-between border-t border-white/10 px-5 py-3.5 text-[12px] font-normal text-white/60 sm:px-7">
           <span>{work.cityOrBrand}</span>
-          <span className="tabular-nums">{work.duration}</span>
+          <span className="font-mono-tech tabular-nums">{work.duration}</span>
         </div>
       </div>
     </div>

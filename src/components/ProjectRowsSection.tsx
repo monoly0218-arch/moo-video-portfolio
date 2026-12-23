@@ -245,26 +245,18 @@ const FourCardSeriesRow: React.FC<FourCardSeriesRowProps> = ({
 
       const cards = gsap.utils.toArray<HTMLElement>('.series3d-card', trackRef.current!);
 
-      // Symmetrical Scroll3DGrid fan that resolves to razor-level horizontal alignment in center viewport
-      const rotYStart = [14, 5, -5, -14];
-      const rotYEnd = [-8, -2, 2, 8];
-      const yWaveStart = [48, 16, 16, 48];
-      const yWaveEnd = [-34, -12, -12, -34];
+      // Pure 2D GPU y/scale wave (zero 3D rotateX/rotateY on clickable cards -> 100% WebKit/Safari/Chrome click-safe!)
+      const yWaveStart = [36, 14, 14, 36];
+      const yWaveEnd = [-24, -8, -8, -24];
 
       cards.forEach((card, i) => {
         gsap.fromTo(
           card,
           {
-            transformPerspective: 1500,
-            rotationX: 16,
-            rotationY: rotYStart[i % 4],
-            scale: i === 1 || i === 2 ? 0.98 : 0.91,
+            scale: i === 1 || i === 2 ? 0.99 : 0.95,
             y: yWaveStart[i % 4],
           },
           {
-            transformPerspective: 1500,
-            rotationX: -10,
-            rotationY: rotYEnd[i % 4],
             scale: 1.0,
             y: yWaveEnd[i % 4],
             ease: 'none',
@@ -323,9 +315,19 @@ const FourCardSeriesRow: React.FC<FourCardSeriesRowProps> = ({
             {zhTitle}
           </h3>
         </div>
-        <span className="font-mono-tech text-[11px] tracking-[0.14em] uppercase text-white/35">
-          4 FILMS · MAIN + COUNTDOWNS
-        </span>
+        <div className="flex items-center gap-4">
+          <span className="font-mono-tech hidden text-[11px] tracking-[0.14em] uppercase text-white/35 sm:inline">
+            4 FILMS · MAIN + COUNTDOWNS
+          </span>
+          <button
+            type="button"
+            onClick={() => onSelectWork(works[0])}
+            className="font-mono-tech inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/18 bg-white/[0.03] px-4 py-2 text-[11px] tracking-[0.12em] uppercase text-white transition-all hover:border-[#d4ff33] hover:bg-[#d4ff33] hover:text-[#070809]"
+          >
+            PLAY MAIN FILM
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
 
       <div className="relative py-2">
@@ -334,11 +336,18 @@ const FourCardSeriesRow: React.FC<FourCardSeriesRowProps> = ({
           className="grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4"
         >
           {works.map((work) => (
-            <button
+            <div
               key={work.id}
-              type="button"
+              role="button"
+              tabIndex={0}
               data-work-id={work.id}
               onClick={() => onSelectWork(work)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectWork(work);
+                }
+              }}
               className="series3d-card cinema-card group relative z-10 cursor-pointer text-left focus:outline-none"
             >
               <VideoCardMedia
@@ -348,7 +357,7 @@ const FourCardSeriesRow: React.FC<FourCardSeriesRowProps> = ({
                 aspectClass="aspect-[3/4]"
                 duration={work.duration}
               />
-            </button>
+            </div>
           ))}
         </div>
       </div>
